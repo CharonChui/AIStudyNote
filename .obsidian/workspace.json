@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "7. Transformer架构.md",
+                "file": "端AI/1. 端AI简介.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "7. Transformer架构"
+              "title": "1. 端AI简介"
             }
           }
         ],
@@ -219,17 +219,31 @@
   },
   "active": "9f1385af6795c355",
   "lastOpenFiles": [
-    "6. Transformer架构背景.md",
-    "5. LLM简介.md",
-    "10. 上下文工程.md",
-    "9. 强化学习.md",
-    "强化学习.md",
-    "图像处理.md",
+    "端AI/端侧Agent.md",
+    "端AI/1. 端AI简介.md",
+    "模型相关/模型压缩.md",
+    "模型相关/模型微调.md",
+    "应用开发/LangChain_Runtime.md",
+    "应用开发/LangChain_RAG.md",
+    "应用开发/LangChain_MultiAgent.md",
+    "应用开发/LangChain_Middleware.md",
+    "应用开发/LangChain.md",
+    "应用开发/AIGC.md",
+    "应用开发/向量数据库.md",
     "Harness.md",
     "FunctionCall、MCP、Skill、A2A.md",
+    "图像处理.md",
+    "10. 上下文工程.md",
+    "9. 强化学习.md",
+    "8. Agent简介.md",
+    "7. Transformer架构.md",
+    "6. Transformer架构背景.md",
+    "5. LLM简介.md",
     "4. 深度学习_CNN_RNN_NLP.md",
     "3. 深度学习.md",
     "2. 机器学习.md",
+    "1. AI简介.md",
+    "强化学习.md",
     "pics/Pasted image 20261023113707.png",
     "pics/Pasted image 20261020121259.png",
     "pics/Pasted image 20261021155155.png",
@@ -237,13 +251,9 @@
     "pics/Pasted image 20261021154752.png",
     "pics/Pasted image 20261021154746.png",
     "pics/Pasted image 20261021154726.png",
-    "1. AI简介.md",
-    "端AI/1. 端AI简介.md",
     "pics/Pasted image 20260912211137.png",
     "pics/Pasted image 20260912211731.png",
     "pics/Pasted image 20260912210610.png",
-    "端AI/端侧Agent.md",
-    "7. Transformer架构.md",
     "端AI"
   ]
 }

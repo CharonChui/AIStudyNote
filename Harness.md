@@ -22,12 +22,12 @@ DeepSeek Harness研究的就是这间办公室，它把办公室里的主要设�
 - Model Adapter: 把统一请求转换成不同模型接口
 - Storage / UI： 保存数据并展示运行过程
 
-![[Pasted image 20260912211137.png]]DeepSeek Harness的口号是Everything is a Plugun，所有能力都是插件。   
+![[Pasted image 20260912211137.png]]DeepSeek Harness的口号是Everything is a Plugin，所有能力都是插件。   
 
 模型适配器、工具注册表、Session Log、Agent Loop、存储、沙箱、调度和UI都由插件提供。 
 
 
-Profile： 一整套Agent配方。 
+Profile：一整套Agent配方。 
 Profile决定了这次启动用哪一种Agent，把Agent想成一名刚入职的数字员工。Profile是公司在他上班前准备好的整套工位： 
 - 给他配哪个模型
 - 能用哪些工具
@@ -92,18 +92,12 @@ Spatiotemporal Composability，时空可组合性
 插件运行时可能做很多事：
 
 - 注册一个工具；
-    
 - 增加一段 System Prompt；
-    
 - 监听工具执行事件；
-    
 - 打开定时器、文件监听器或网络连接；
-    
 - 挂载子插件。
-    
 
 普通插件系统常见的麻烦，是界面上已经关闭插件，旧监听器或旧状态还留在进程里。开发者热更新几次后，同一个回调可能执行多次，或者旧版提示词继续影响模型。
-
 
 Cordis 把插件实例放进一个名为 Fiber 的生命周期容器。Fiber 会经历：
 ```*
