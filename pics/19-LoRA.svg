@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="900" height="480" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="899" height="479" rx="10" fill="none" stroke="#e2e8f0"/>
+
+  <text x="28" y="40" font-size="19" font-weight="700" fill="#0f172a">图 19-1　LoRA：不改原模型，在旁边挂一条「小路」</text>
+  <text x="28" y="64" font-size="12.5" fill="#64748b">大路（W）冻住不动，只训练旁边这条窄路（A→B）。窄路参数少，但足以改变行为</text>
+
+  <defs>
+    <marker id="l1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#64748b"/></marker>
+  </defs>
+
+  <!-- 输入 x -->
+  <rect x="44" y="192" width="78" height="44" rx="6" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="83" y="219" font-size="13" font-weight="600" fill="#1e40af" text-anchor="middle">x</text>
+
+  <!-- 上路：冻结的 W -->
+  <path d="M 124 206 L 158 206 L 158 172 L 184 172" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#l1)"/>
+  <rect x="188" y="140" width="210" height="64" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="293" y="166" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">W　4096 × 4096</text>
+  <text x="293" y="188" font-size="11" fill="#b91c1c" text-anchor="middle">🔒 冻结不更新（16.7M 参数）</text>
+
+  <!-- 下路：A → B -->
+  <path d="M 124 224 L 158 224 L 158 268 L 184 268" stroke="#0d9488" stroke-width="1.8" fill="none" marker-end="url(#l1)"/>
+  <rect x="188" y="242" width="94" height="54" rx="6" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1.6"/>
+  <text x="235" y="266" font-size="12" font-weight="700" fill="#115e59" text-anchor="middle">A</text>
+  <text x="235" y="285" font-size="10.5" fill="#0f766e" text-anchor="middle">4096 × 8</text>
+
+  <path d="M 284 269 L 312 269" stroke="#0d9488" stroke-width="1.8" marker-end="url(#l1)"/>
+  <rect x="316" y="242" width="94" height="54" rx="6" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1.6"/>
+  <text x="363" y="266" font-size="12" font-weight="700" fill="#115e59" text-anchor="middle">B</text>
+  <text x="363" y="285" font-size="10.5" fill="#0f766e" text-anchor="middle">8 × 4096</text>
+
+  <!-- 汇合 -->
+  <path d="M 398 172 L 512 172 L 512 205" stroke="#64748b" stroke-width="1.6" fill="none"/>
+  <path d="M 410 269 L 512 269 L 512 239" stroke="#0d9488" stroke-width="1.8" fill="none"/>
+  <circle cx="512" cy="222" r="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="512" y="228" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">+</text>
+
+  <path d="M 530 222 L 554 222" stroke="#64748b" stroke-width="1.6" marker-end="url(#l1)"/>
+  <rect x="558" y="200" width="112" height="44" rx="6" fill="#f0fdf4" stroke="#4ade80"/>
+  <text x="614" y="227" font-size="11.5" font-weight="600" fill="#15803d" text-anchor="middle">h = Wx + BAx</text>
+
+  <!-- 参数量 -->
+  <rect x="44" y="314" width="300" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="60" y="336" font-size="11.5" font-weight="700" fill="#0f172a">参数量对比（r = 8）</text>
+  <text x="60" y="356" font-size="11" fill="#475569">原层 4096² = 16,777,216</text>
+  <text x="60" y="372" font-size="11" fill="#0f766e">LoRA 2×4096×8 = 65,536（0.39%）</text>
+
+  <!-- 初始化要点 -->
+  <rect x="690" y="120" width="182" height="152" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="781" y="144" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle">初始化很关键</text>
+  <text x="781" y="168" font-size="11" fill="#7f1d1d" text-anchor="middle">A 用随机高斯</text>
+  <text x="781" y="188" font-size="11" fill="#7f1d1d" text-anchor="middle">B 必须全零</text>
+  <text x="781" y="212" font-size="11" fill="#7f1d1d" text-anchor="middle">这样训练开始时</text>
+  <text x="781" y="230" font-size="11" fill="#7f1d1d" text-anchor="middle">BA = 0，模型</text>
+  <text x="781" y="248" font-size="11" fill="#7f1d1d" text-anchor="middle">行为和原模型一致</text>
+
+  <!-- 三个要点 -->
+  <rect x="360" y="314" width="250" height="62" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="374" y="336" font-size="11.5" font-weight="700" fill="#1d4ed8">① r 怎么选</text>
+  <text x="374" y="356" font-size="10.5" fill="#1e40af">r=8 够用；领域迁移用 16~32</text>
+  <text x="374" y="372" font-size="10.5" fill="#1e40af">再大就失去省参数的意义</text>
+
+  <rect x="626" y="314" width="246" height="62" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="640" y="336" font-size="11.5" font-weight="700" fill="#1d4ed8">② 为什么是两个矩阵</text>
+  <text x="640" y="356" font-size="10.5" fill="#1e40af">A·B 的秩最多是 r，强制只改 r 个</text>
+  <text x="640" y="372" font-size="10.5" fill="#1e40af">方向，正好符合「微调只改一点」</text>
+
+  <rect x="44" y="390" width="828" height="44" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="60" y="417" font-size="11.5" fill="#92400e">③ 推理时可以合并：W′ = W + BA，合并后零额外延迟。但要在多套 LoRA 之间切换时，就得保留分离形式。</text>
+
+  <text x="28" y="462" font-size="11.5" fill="#94a3b8">补充：缩放系数 alpha/r 会乘在 BA 上。习惯上 alpha 设成 r 或 2r，等价于把学习率乘了一个倍数。</text>
+</svg>

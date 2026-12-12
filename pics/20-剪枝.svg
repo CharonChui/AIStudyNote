@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="900" height="430" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="899" height="429" rx="10" fill="none" stroke="#e2e8f0"/>
+
+  <text x="28" y="40" font-size="19" font-weight="700" fill="#0f172a">图 20-1　剪枝的两种剪法：剪「单个权重」和剪「整条通道」</text>
+  <text x="28" y="64" font-size="12.5" fill="#64748b">都是删参数，但删法不同，结果天差地别——一个省不了时间，一个真能提速</text>
+
+  <!-- 面板1：稠密 -->
+  <text x="70" y="100" font-size="12.5" font-weight="700" fill="#0f172a">原始稠密权重</text>
+  <g fill="#6366f1" stroke="#4338ca" stroke-width="0.8">
+    <rect x="70" y="112" width="24" height="24"/><rect x="96" y="112" width="24" height="24"/><rect x="122" y="112" width="24" height="24"/><rect x="148" y="112" width="24" height="24"/><rect x="174" y="112" width="24" height="24"/><rect x="200" y="112" width="24" height="24"/>
+    <rect x="70" y="138" width="24" height="24"/><rect x="96" y="138" width="24" height="24"/><rect x="122" y="138" width="24" height="24"/><rect x="148" y="138" width="24" height="24"/><rect x="174" y="138" width="24" height="24"/><rect x="200" y="138" width="24" height="24"/>
+    <rect x="70" y="164" width="24" height="24"/><rect x="96" y="164" width="24" height="24"/><rect x="122" y="164" width="24" height="24"/><rect x="148" y="164" width="24" height="24"/><rect x="174" y="164" width="24" height="24"/><rect x="200" y="164" width="24" height="24"/>
+    <rect x="70" y="190" width="24" height="24"/><rect x="96" y="190" width="24" height="24"/><rect x="122" y="190" width="24" height="24"/><rect x="148" y="190" width="24" height="24"/><rect x="174" y="190" width="24" height="24"/><rect x="200" y="190" width="24" height="24"/>
+    <rect x="70" y="216" width="24" height="24"/><rect x="96" y="216" width="24" height="24"/><rect x="122" y="216" width="24" height="24"/><rect x="148" y="216" width="24" height="24"/><rect x="174" y="216" width="24" height="24"/><rect x="200" y="216" width="24" height="24"/>
+    <rect x="70" y="242" width="24" height="24"/><rect x="96" y="242" width="24" height="24"/><rect x="122" y="242" width="24" height="24"/><rect x="148" y="242" width="24" height="24"/><rect x="174" y="242" width="24" height="24"/><rect x="200" y="242" width="24" height="24"/>
+  </g>
+  <text x="70" y="292" font-size="11.5" fill="#475569">36 / 36 个参数</text>
+  <text x="70" y="312" font-size="11.5" fill="#475569">形状规则，GPU 最爱</text>
+
+  <!-- 面板2：非结构化 -->
+  <text x="352" y="100" font-size="12.5" font-weight="700" fill="#0f172a">非结构化剪枝（剪单个权重）</text>
+  <g fill="#6366f1" stroke="#4338ca" stroke-width="0.8">
+    <rect x="352" y="112" width="24" height="24"/><rect x="404" y="112" width="24" height="24"/><rect x="430" y="112" width="24" height="24"/><rect x="456" y="112" width="24" height="24"/><rect x="482" y="112" width="24" height="24"/>
+    <rect x="378" y="138" width="24" height="24"/><rect x="404" y="138" width="24" height="24"/><rect x="456" y="138" width="24" height="24"/><rect x="482" y="138" width="24" height="24"/>
+    <rect x="352" y="164" width="24" height="24"/><rect x="378" y="164" width="24" height="24"/><rect x="430" y="164" width="24" height="24"/><rect x="482" y="164" width="24" height="24"/>
+    <rect x="352" y="190" width="24" height="24"/><rect x="404" y="190" width="24" height="24"/><rect x="430" y="190" width="24" height="24"/><rect x="456" y="190" width="24" height="24"/>
+    <rect x="378" y="216" width="24" height="24"/><rect x="404" y="216" width="24" height="24"/><rect x="430" y="216" width="24" height="24"/><rect x="482" y="216" width="24" height="24"/>
+    <rect x="352" y="242" width="24" height="24"/><rect x="378" y="242" width="24" height="24"/><rect x="456" y="242" width="24" height="24"/><rect x="482" y="242" width="24" height="24"/>
+  </g>
+  <!-- 空位 -->
+  <g fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8">
+    <rect x="378" y="112" width="24" height="24"/><rect x="352" y="138" width="24" height="24"/><rect x="430" y="138" width="24" height="24"/><rect x="404" y="164" width="24" height="24"/><rect x="456" y="164" width="24" height="24"/><rect x="378" y="190" width="24" height="24"/><rect x="482" y="190" width="24" height="24"/><rect x="352" y="216" width="24" height="24"/><rect x="456" y="216" width="24" height="24"/><rect x="404" y="242" width="24" height="24"/><rect x="430" y="242" width="24" height="24"/>
+  </g>
+  <text x="352" y="292" font-size="11.5" fill="#475569">24 / 36 个参数（省 33%）</text>
+  <text x="352" y="312" font-size="11.5" fill="#b91c1c">形状变得不规则 → 普通 GPU 反而更慢</text>
+  <text x="352" y="330" font-size="11.5" fill="#b91c1c">只有专用稀疏库（如 2:4 稀疏）才真加速</text>
+
+  <!-- 面板3：结构化 -->
+  <text x="628" y="100" font-size="12.5" font-weight="700" fill="#0f172a">结构化剪枝（剪整条通道）</text>
+  <g fill="#0d9488" stroke="#0f766e" stroke-width="0.8">
+    <rect x="628" y="112" width="24" height="24"/><rect x="654" y="112" width="24" height="24"/><rect x="706" y="112" width="24" height="24"/><rect x="732" y="112" width="24" height="24"/>
+    <rect x="628" y="138" width="24" height="24"/><rect x="654" y="138" width="24" height="24"/><rect x="706" y="138" width="24" height="24"/><rect x="732" y="138" width="24" height="24"/>
+    <rect x="628" y="164" width="24" height="24"/><rect x="654" y="164" width="24" height="24"/><rect x="706" y="164" width="24" height="24"/><rect x="732" y="164" width="24" height="24"/>
+    <rect x="628" y="190" width="24" height="24"/><rect x="654" y="190" width="24" height="24"/><rect x="706" y="190" width="24" height="24"/><rect x="732" y="190" width="24" height="24"/>
+    <rect x="628" y="216" width="24" height="24"/><rect x="654" y="216" width="24" height="24"/><rect x="706" y="216" width="24" height="24"/><rect x="732" y="216" width="24" height="24"/>
+    <rect x="628" y="242" width="24" height="24"/><rect x="654" y="242" width="24" height="24"/><rect x="706" y="242" width="24" height="24"/><rect x="732" y="242" width="24" height="24"/>
+  </g>
+  <g stroke="#ef4444" stroke-width="1.4" stroke-dasharray="3 2">
+    <line x1="682" y1="108" x2="682" y2="270"/>
+  </g>
+  <text x="682" y="284" font-size="10" fill="#b91c1c" text-anchor="middle">这一列被整列删除</text>
+  <text x="628" y="306" font-size="11.5" fill="#475569">24 / 36 个参数（省 33%）</text>
+  <text x="628" y="326" font-size="11.5" fill="#047857">矩阵形状仍是规则矩形 → 直接换小矩阵</text>
+  <text x="628" y="344" font-size="11.5" fill="#047857">真实推理提速 20~40%</text>
+
+  <!-- 底部结论 -->
+  <rect x="28" y="356" width="844" height="56" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="44" y="378" font-size="11.5" font-weight="700" fill="#92400e">结论：想要「论文上的参数量减少」就剪单个权重；想要「手机/边缘设备上的真实加速」就剪整条通道。</text>
+  <text x="44" y="400" font-size="11.5" fill="#a16207">LLM 上更实用的是量化（第 21 章）而不是剪枝——因为 LLM 的权重分布非常稠密，剪掉 50% 通常直接崩掉。</text>
+</svg>

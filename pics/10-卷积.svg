@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="900" height="480" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="899" height="479" rx="10" fill="none" stroke="#e2e8f0"/>
+
+  <text x="28" y="40" font-size="19" font-weight="700" fill="#0f172a">图 10-1　卷积就是拿一个小窗口，在图上「扫」一遍</text>
+  <text x="28" y="64" font-size="12.5" fill="#64748b">同一个 3×3 窗口滑过所有位置，每滑一次做一次点积 → 得到输出图上的一个像素</text>
+
+  <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L0,7 L7,3.5 z" fill="#94a3b8"/></marker></defs>
+
+  <!-- 输入 5x5，cell 40 -->
+  <text x="52" y="100" font-size="12" font-weight="600" fill="#475569">输入 5×5</text>
+  <g stroke="#cbd5e1" stroke-width="1">
+    <rect x="52" y="112" width="40" height="40" fill="#f8fafc"/><rect x="92" y="112" width="40" height="40" fill="#f8fafc"/><rect x="132" y="112" width="40" height="40" fill="#f8fafc"/><rect x="172" y="112" width="40" height="40" fill="#f8fafc"/><rect x="212" y="112" width="40" height="40" fill="#f8fafc"/>
+    <rect x="52" y="152" width="40" height="40" fill="#f8fafc"/><rect x="92" y="152" width="40" height="40" fill="#f8fafc"/><rect x="132" y="152" width="40" height="40" fill="#f8fafc"/><rect x="172" y="152" width="40" height="40" fill="#f8fafc"/><rect x="212" y="152" width="40" height="40" fill="#f8fafc"/>
+    <rect x="52" y="192" width="40" height="40" fill="#f8fafc"/><rect x="92" y="192" width="40" height="40" fill="#f8fafc"/><rect x="132" y="192" width="40" height="40" fill="#f8fafc"/><rect x="172" y="192" width="40" height="40" fill="#f8fafc"/><rect x="212" y="192" width="40" height="40" fill="#f8fafc"/>
+    <rect x="52" y="232" width="40" height="40" fill="#f8fafc"/><rect x="92" y="232" width="40" height="40" fill="#f8fafc"/><rect x="132" y="232" width="40" height="40" fill="#f8fafc"/><rect x="172" y="232" width="40" height="40" fill="#f8fafc"/><rect x="212" y="232" width="40" height="40" fill="#f8fafc"/>
+    <rect x="52" y="272" width="40" height="40" fill="#f8fafc"/><rect x="92" y="272" width="40" height="40" fill="#f8fafc"/><rect x="132" y="272" width="40" height="40" fill="#f8fafc"/><rect x="172" y="272" width="40" height="40" fill="#f8fafc"/><rect x="212" y="272" width="40" height="40" fill="#f8fafc"/>
+  </g>
+  <rect x="52" y="112" width="120" height="120" fill="#fbbf24" opacity="0.28"/>
+  <rect x="52" y="112" width="120" height="120" fill="none" stroke="#d97706" stroke-width="2.5"/>
+
+  <path d="M 266 172 L 306 172" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar3)"/>
+
+  <!-- 卷积核 -->
+  <text x="312" y="100" font-size="12" font-weight="600" fill="#475569">卷积核 3×3</text>
+  <rect x="312" y="112" width="120" height="120" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <g stroke="#c4b5fd" stroke-width="1">
+    <line x1="352" y1="112" x2="352" y2="232"/><line x1="392" y1="112" x2="392" y2="232"/>
+    <line x1="312" y1="152" x2="432" y2="152"/><line x1="312" y1="192" x2="432" y2="192"/>
+  </g>
+  <text x="372" y="178" font-size="12" fill="#5b21b6" text-anchor="middle" font-weight="600">权重</text>
+  <text x="372" y="198" font-size="11" fill="#7c3aed" text-anchor="middle">训练学出来的</text>
+
+  <path d="M 440 172 L 480 172" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar3)"/>
+
+  <!-- 输出 3x3 -->
+  <text x="486" y="100" font-size="12" font-weight="600" fill="#475569">输出 3×3</text>
+  <g stroke="#cbd5e1" stroke-width="1">
+    <rect x="486" y="112" width="40" height="40" fill="#ecfdf5"/><rect x="526" y="112" width="40" height="40" fill="#ecfdf5"/><rect x="566" y="112" width="40" height="40" fill="#ecfdf5"/>
+    <rect x="486" y="152" width="40" height="40" fill="#ecfdf5"/><rect x="526" y="152" width="40" height="40" fill="#ecfdf5"/><rect x="566" y="152" width="40" height="40" fill="#ecfdf5"/>
+    <rect x="486" y="192" width="40" height="40" fill="#ecfdf5"/><rect x="526" y="192" width="40" height="40" fill="#ecfdf5"/><rect x="566" y="192" width="40" height="40" fill="#ecfdf5"/>
+  </g>
+  <rect x="486" y="112" width="40" height="40" fill="none" stroke="#059669" stroke-width="2.5"/>
+  <text x="506" y="137" font-size="10.5" fill="#047857" text-anchor="middle" font-weight="600">1 个数</text>
+
+  <!-- 右侧说明 -->
+  <text x="640" y="106" font-size="12.5" font-weight="700" fill="#0f172a">三个关键点</text>
+  <text x="640" y="130" font-size="11.5" fill="#334155">① 局部连接：每个输出只看 3×3</text>
+  <text x="640" y="150" font-size="11.5" fill="#334155">② 权重共享：整张图共用一组权重</text>
+  <text x="640" y="170" font-size="11.5" fill="#334155">③ 平移不变：猫移到哪都能认出</text>
+  <text x="640" y="196" font-size="11.5" fill="#b45309">参数量 = 3×3×C_in×C_out + C_out</text>
+  <text x="640" y="216" font-size="11.5" fill="#b45309">和图片尺寸无关，这是省参数的关键</text>
+
+  <!-- 公式区 -->
+  <rect x="52" y="336" width="490" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="70" y="360" font-size="12" font-weight="600" fill="#0f172a">输出尺寸 = (H - k + 2p) / s + 1</text>
+  <text x="70" y="382" font-size="11.5" fill="#475569">本例：(5 - 3 + 0)/1 + 1 = 3　→　5×5 的图，卷完变 3×3</text>
+
+  <rect x="566" y="336" width="304" height="62" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="584" y="360" font-size="12" font-weight="600" fill="#92400e">想让输出和输入一样大？</text>
+  <text x="584" y="382" font-size="11.5" fill="#a16207">padding = (k-1)/2，即 3×3 补 1 圈</text>
+
+  <text x="28" y="434" font-size="11.5" fill="#94a3b8">全连接层处理 224×224 彩图，第一层就要 224×224×3×1000 ≈ 1.5 亿参数；卷积只要 3×3×3×64 ≈ 1728 个。</text>
+  <text x="28" y="454" font-size="11.5" fill="#94a3b8">这就是 CNN 能在图像上跑起来、而 MLP 跑不动的根本原因。</text>
+</svg>
